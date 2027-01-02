@@ -52,7 +52,7 @@ jobs:
       fail-fast: false
       matrix:
         file_system: ['ext4', 'zfs']
-        tpm: [true, false]
+        tpm: ['tpm', 'no-tpm']
     runs-on: ${{ fromJSON(github.repository_owner == 'lf-edge' && '["nested-virt"]' || '["ubuntu-22.04"]') }}
     steps:
       - name: Check job status from previous attempt
@@ -90,7 +90,7 @@ jobs:
         uses: ./eden/.github/actions/run-eden-test
         with:
           file_system: ${{ matrix.file_system }}
-          tpm_enabled: ${{ matrix.tpm }}
+          tpm_enabled: ${{ matrix.tpm == 'tpm' }}
           suite: "smoke.tests.txt"
           eve_image: ${{ inputs.eve_image }}
           eve_log_level: ${{ inputs.eve_log_level }}
